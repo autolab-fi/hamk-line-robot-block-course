@@ -25,6 +25,51 @@ existing HAMK worker executes it on device 13.
    submissions from both courses.
 10. Activate the pilot only after all three tests pass.
 
+## Stabilisation completed on 2026-08-14
+
+- The Blockly frontend and multi-course backend changes were merged to their
+  default branches.
+- Device 13 is bound to courses 9 and 15 while retaining legacy `course_id: 9`.
+- A real course 15 submission completed successfully on the shared worker.
+- Generated Python is hidden by default and can be opened read-only on demand.
+- Blockly submissions now carry the serialized workspace, editor format and
+  block profile so the backend can store a reproducible source snapshot.
+- The worker protocol supports course-scoped checker packages named
+  `auto_tests.course_<course_id>.<module>` with a fallback to existing flat
+  checker modules. This keeps course 9 backward compatible.
+- Course-specific verification updates can target one course directory without
+  replacing the checker bundle used by another course.
+- Shared-device queue counts include every course binding, and robot child
+  workflows have a five-minute execution limit.
+
+## Next development day
+
+1. Review and merge the hardening branches in frontend, backend and worker;
+   apply the submission workspace migration before deploying the matching
+   frontend.
+2. Deploy a signed worker candidate, then load course 15 checkers through the
+   course-scoped update endpoint. Confirm that `auto_tests/course_15` exists and
+   that the legacy course 9 checkers remain unchanged.
+3. Run the shared-device matrix: course 9 success, course 15 success, then two
+   near-simultaneous submissions. Record queue order, reset result and final
+   statuses.
+4. Add an integration test for `course_ids: [9, 15]` that verifies both Redis
+   queues are counted and only one child workflow owns device 13 at a time.
+5. Add a browser test covering Blockly persistence, Show/Hide Python and the
+   submitted workspace snapshot. Verify restoration on a second browser after
+   a small authenticated draft API is added.
+6. Add a backend watchdog that finalizes submissions when the Temporal
+   execution timeout is reached. The execution limit prevents an endless robot
+   workflow, but final database cleanup still needs an explicit reconciliation
+   job for worker or backend outages.
+7. Replace remaining admin-only uses of legacy `device.course_id` with an
+   explicit requested course ID and `DeviceControl.get_course_ids()`. Keep the
+   legacy field until all worker types have migrated.
+8. Decide the long-term checker distribution format: independent per-course
+   URLs or one signed manifest containing course ID, version and checksum.
+9. Localize Blockly categories and controls to Finnish and Russian/English as
+   required for the school pilot.
+
 ## Content roadmap
 
 - Phase A: sequences, centimetres and 90-degree turns.
