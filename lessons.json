@@ -1,73 +1,72 @@
 [
   {
     "sn": 1,
-    "str_id": "hamk_blocks_movement",
-    "name": "Make the robot move",
-    "description": "Sequences, distance and direction",
+    "str_id": "hamk_blocks_intro",
+    "name": "First robot tests",
+    "description": "The first two verified assignments from the existing HAMK course",
     "lessons": [
       {
         "sn": 1,
-        "str_id": "hamk_blocks_first_move",
-        "name": "First move",
-        "description": "Move the robot forward by 20 cm.",
-        "url": "https://raw.githubusercontent.com/autolab-fi/hamk-line-robot-block-course/main/lessons/01-first-move.md",
-        "template": "from lineRobot import Robot\n\nrobot = Robot()\n\nrobot.move_forward_distance(20)\n",
+        "str_id": "hamk_blocks_welcome",
+        "name": "Welcome and connection test",
+        "description": "Run the existing robot connection and hardware diagnostic.",
+        "url": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/lessons/module_1/mission_1.1.md",
+        "template": "from lineRobot import Robot\n\nrobot = Robot()\n\nrobot.move_forward_distance(15)\nrobot.move_backward_distance(15)\nrobot.turn_left()\nrobot.turn_right()\n",
         "block_profile": "hamk-line-movement-v1",
         "starter_workspace": {
           "blocks": {
             "languageVersion": 0,
             "blocks": [
-              {"type": "robot_forward_distance", "id": "first-forward", "x": 50, "y": 40, "fields": {"DISTANCE": 20}}
+              {
+                "type": "robot_forward_distance",
+                "id": "welcome-forward",
+                "x": 50,
+                "y": 40,
+                "fields": {"DISTANCE": 15},
+                "next": {
+                  "block": {
+                    "type": "robot_backward_distance",
+                    "id": "welcome-backward",
+                    "fields": {"DISTANCE": 15},
+                    "next": {
+                      "block": {
+                        "type": "robot_turn_90",
+                        "id": "welcome-left",
+                        "fields": {"DIRECTION": "left"},
+                        "next": {
+                          "block": {
+                            "type": "robot_turn_90",
+                            "id": "welcome-right",
+                            "fields": {"DIRECTION": "right"}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             ]
           }
         }
       },
       {
         "sn": 2,
-        "str_id": "hamk_blocks_turn_route",
-        "name": "Turn a corner",
-        "description": "Combine movement and a 90 degree turn.",
-        "url": "https://raw.githubusercontent.com/autolab-fi/hamk-line-robot-block-course/main/lessons/02-turn-route.md",
-        "template": "from lineRobot import Robot\n\nrobot = Robot()\n\nrobot.move_forward_distance(20)\nrobot.turn_right()\nrobot.move_forward_distance(20)\n",
+        "str_id": "hamk_blocks_test_drive",
+        "name": "Test drive",
+        "description": "Move forward for exactly three seconds using the original physical check.",
+        "url": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/lessons/module_1/mission_1.2.md",
+        "template": "from lineRobot import Robot\n\nrobot = Robot()\n\nrobot.move_forward_seconds(3)\n",
         "block_profile": "hamk-line-movement-v1",
         "starter_workspace": {
           "blocks": {
             "languageVersion": 0,
             "blocks": [
-              {"type": "robot_forward_distance", "id": "route-forward", "x": 50, "y": 40, "fields": {"DISTANCE": 20}}
-            ]
-          }
-        }
-      }
-    ]
-  },
-  {
-    "sn": 2,
-    "str_id": "hamk_blocks_loops",
-    "name": "Repeat a pattern",
-    "description": "Use a loop to drive a square",
-    "lessons": [
-      {
-        "sn": 3,
-        "str_id": "hamk_blocks_square",
-        "name": "Drive a square",
-        "description": "Repeat a forward movement and a right turn four times.",
-        "url": "https://raw.githubusercontent.com/autolab-fi/hamk-line-robot-block-course/main/lessons/03-square.md",
-        "template": "from lineRobot import Robot\n\nrobot = Robot()\n\nfor i in range(4):\n    robot.move_forward_distance(20)\n    robot.turn_right()\n",
-        "block_profile": "hamk-line-loops-v1",
-        "starter_workspace": {
-          "blocks": {
-            "languageVersion": 0,
-            "blocks": [
               {
-                "type": "controls_repeat_ext",
-                "id": "square-loop",
+                "type": "robot_forward_seconds",
+                "id": "test-drive-forward",
                 "x": 50,
                 "y": 40,
-                "inputs": {
-                  "TIMES": {"shadow": {"type": "math_number", "id": "square-count", "fields": {"NUM": 4}}},
-                  "DO": {"block": {"type": "robot_forward_distance", "id": "square-forward", "fields": {"DISTANCE": 20}, "next": {"block": {"type": "robot_turn_90", "id": "square-turn", "fields": {"DIRECTION": "right"}}}}}
-                }
+                "fields": {"SECONDS": 3}
               }
             ]
           }
