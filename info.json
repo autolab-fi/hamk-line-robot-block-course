@@ -1,0 +1,13 @@
+{
+  "fullCourseName": "HAMK Line Robot: Block Programming",
+  "shortCourseName": "Block Robot",
+  "shortDescription": "Learn algorithms by programming a real mobile robot with visual blocks.",
+  "fullDescription": "A school-oriented introduction to sequences, measurements, turns and loops using the HAMK ESP32 line robot.",
+  "imageSmall": "/images/linebot.jpg",
+  "imageBig": "/images/linebot.jpg",
+  "workload": "3–5 hours",
+  "requirements": "No previous programming experience is required.",
+  "programmingLanguage": "python",
+  "editorMode": "blocks_with_code",
+  "blockProfile": "hamk-line-beginner-v1"
+}
